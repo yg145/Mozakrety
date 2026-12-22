@@ -1,1 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مذاكرتي</title>
+<meta name="claude:search" content="تطبيق مذاكرة عربي: كلمات إنجليزي لكل وحدة مع امتحان تسميع، وكشكول قوانين فيزياء بالصور. A study app with vocabulary quizzes and a physics formula notebook.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f2ff;--card:#fff;--ink:#1d1845;--mute:#6a668f;--line:#e2dffa;--good:#0d7a52;--bad:#c22947;--a:#5b3fe0;--b:#8d35c9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12102a;--card:#1d1a3d;--ink:#f1efff;--mute:#aaa6d0;--line:#332f62;--good:#5fe0a8;--bad:#ff8f9c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12102a;--card:#1d1a3d;--ink:#f1efff;--mute:#aaa6d0;--line:#332f62;--good:#5fe0a8;--bad:#ff8f9c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Cairo,Tahoma,sans-serif}
+body[data-s=en]{--a:#c92f62;--b:#b4481c}body[data-s=ph]{--a:#08767c;--b:#1c62b8}
+main{max-width:600px;margin:auto;padding:14px 16px 40px}
+h1,h2,.t b,.q,.hero b{font-family:'Baloo Bhaijaan 2',Cairo,sans-serif;line-height:1.35}
+h2{font-size:21px;margin:22px 0 10px}
+.hero{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-radius:28px;padding:22px;margin-bottom:18px}
+.hero h1{margin:0;font-size:32px}.hero p{margin:2px 0 0}
+.home{padding:28px 22px}.home h1{font-size:44px}
+.stats{display:flex;gap:10px;margin-top:18px}.stats div{flex:1;background:#ffffff24;border-radius:16px;padding:8px 14px}.stats b{display:block;font-size:30px}
+.back{background:#ffffff26;border:0;color:#fff;margin-bottom:10px;padding:4px 18px}
+button,input,textarea,.file{font:inherit;color:inherit;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:10px 16px;max-width:100%}
+input,textarea{width:100%;margin-bottom:10px}textarea{min-height:120px}
+button,.file{cursor:pointer;font-weight:700}
+button:active,.file:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.hero .p,.p{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.row>.p{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.t{min-height:170px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:start;border:0;border-radius:24px;padding:16px;color:#fff;background:linear-gradient(150deg,var(--x),var(--y))}
+.t i{font:800 40px/1.2 'Baloo Bhaijaan 2',sans-serif;font-style:normal}.t b{font-size:23px;display:block}.t small{display:block;font-weight:600}
+.t:disabled{background:var(--card);color:var(--mute);border:2px dashed var(--line);cursor:default;transform:none}
+.item{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:10px;padding:16px 18px;border-inline-start:8px solid var(--a)}
+.item small{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.card b{font-size:18px;color:var(--a)}
+@media(prefers-color-scheme:dark){.card b{color:var(--ink)}}
+.w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;border-bottom:1px solid var(--line);padding:8px 0}.w:last-child{border:0}
+.q{font-size:36px;font-weight:800;text-align:center;padding:52px 14px;border-radius:28px;border-top:10px solid var(--a)}
+.bar{height:10px;background:var(--line);border-radius:9px;margin-bottom:14px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b))}
+.res{border:2px solid;font-weight:700;font-size:20px;text-align:center}
+img{max-width:100%;border-radius:12px;cursor:zoom-in}
+pre{white-space:pre-wrap;margin:0;font-family:inherit}
+body:not(.edit) .ed{display:none}.modes{display:flex;gap:8px;margin-bottom:14px}.modes button{flex:1}
+.w .x{flex-basis:100%;color:var(--mute);font-size:13px}.ck{display:flex;gap:10px;align-items:center;font-weight:700}.ck input{width:22px;height:22px;margin:0}
+#zoom{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;padding:12px}#zoom img{max-height:90%}
+</style>
+</head>
+<body>
+<main id="app">بيفتح…</main>
+<div id="zoom" onclick="this.style.display='none'"><img alt="صورة القانون"></div>
+<script>
+const TEMPLATE=`ظبطلي الكلمات اللي هبعتهالك عشان أرفعها على تطبيق المذاكرة.
+القواعد:
+- أول سطر: Unit: رقم الوحدة
+- كل كلمة في سطر لوحدها بالشكل ده: English = عربي | syn: المرادفات | ant: المتضادات
+- افصل بين المرادفات أو المتضادات بفاصلة، ولو مفيش سيب الجزء ده
+- لو الكلمة ليها أكتر من معنى، افصل بينهم بـ /
+- من غير ترقيم ولا جداول ولا أي كلام زيادة
+- ماتحذفش ولا تزودش كلمات من عندك
+- حط الناتج كله في مربع كود
 
+مثال:
+Unit: 1
+success = نجاح | syn: achievement, triumph | ant: failure
+improve = يحسن / يطور | syn: enhance | ant: worsen
+
+الكلمات:
+[الصق الكلمات أو ابعت صورتها هنا]`;
+let E=false,D={units:{},laws:[],chapters:[],gram:[]},db,view=['home'],T,img='',canSave=true;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function save(){if(!db||!canSave)return fail();try{const t=db.transaction('s','readwrite');t.objectStore('s').put(D,'d');t.onerror=t.onabort=fail}catch(e){fail()}}
+function fail(){alertMsg('الحفظ مش شغال على المتصفح ده، ممكن البيانات تضيع')}
+function alertMsg(m){const d=document.createElement('div');d.className='card';d.textContent=m;$('#app').prepend(d);scrollTo(0,0)}
+let armed=0;
+function openU(u){go(E?'unit':'pick',u)}
+function begin(m){history.pushState({q:1},'');start(m)}
+function quit(pop){if(T.list[T.i]&&Date.now()-armed>3000){armed=Date.now();toast('دوس رجوع تاني للخروج');return false}armed=0;go('en');if(!pop)history.back();return true}
+function toast(m){const d=document.createElement('div');d.textContent=m;d.setAttribute('role','status');d.style.cssText='position:fixed;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom,0px));padding:12px;text-align:center;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700';document.body.append(d);setTimeout(()=>d.remove(),3000)}
+addEventListener('popstate',()=>{if(view[0]=='test'&&!quit(true))history.pushState({q:1},'')});
+function go(...v){if(v[0]=='quit')return quit();view=v;img='';render();scrollTo(0,0)}
+const head=(t,back)=>`<header class="hero">${back?`<button class="back" onclick="go(${back})">رجوع</button>`:''}<h1>${t}</h1></header>`;
+const tile=(go_,x,y,icon,name,sub_)=>`<button class="t" style="--x:${x};--y:${y}" ${go_?`onclick="go('${go_}')"`:'disabled'}><i aria-hidden="true">${icon}</i><span><b>${name}</b><small>${sub_}</small></span></button>`;
+function render(){
+const [p,a]=view;let h='';
+document.body.dataset.s=['en','unit','pick','test','gram','rule'].includes(p)?'en':['ph','ch','ls','law'].includes(p)?'ph':'';
+if(p=='home'){const u=Object.keys(D.units).length,w=Object.values(D.units).reduce((n,l)=>n+l.length,0);
+h=`<header class="hero home"><h1>مذاكرتي</h1></header><h2>المواد</h2><div class="grid">`+tile('en','#c92f62','#b4481c','✓','حفظ الكلمات','وحدات واختبار')+tile('gram','#6a3fd0','#9b34b4','Aa','إنجليزي','الجرامر')+tile('ph','#08767c','#1c62b8','⚛','فيزياء','كشكول القوانين')+tile('','','','ض','عربي','قريبًا')+tile('','','','⏳','تاريخ','قريبًا')+`</div>`}
+if(p=='en')h=head('حفظ الكلمات',"'home'")+(Object.keys(D.units).sort((x,y)=>x.localeCompare(y,'en',{numeric:true})).map(u=>`<button class="item" data-u="${esc(u)}" onclick="openU(this.dataset.u)">Unit ${esc(u)}<small>${D.units[u].length} كلمة</small></button>`).join('')||'<p>لسه مفيش كلمات. ضيفها من «إضافة وتعديل».</p>')+`
+<div class="ed"><h2>ضيف كلمات</h2><button onclick="copy(this)">نسخ رسالة الشات</button>
+<div class="row"><input id="un" placeholder="رقم الوحدة (لو مش مكتوب في النص)"></div>
+<textarea id="tx" dir="auto" placeholder="success = نجاح | syn: triumph | ant: failure"></textarea>
+<div class="row"><button class="p" onclick="add($('#tx').value)">حفظ الكلمات</button><label class="file">رفع ملف txt<input type="file" accept=".txt,text/plain" hidden onchange="this.files[0]&&this.files[0].text().then(add)"></label></div></div>`;
+if(p=='unit'){const w=D.units[a];h=head('Unit '+esc(a),"'en'")+`<h2>ابدأ التسميع</h2><div class="row"><button class="p" onclick="start('ea')">إنجليزي لعربي</button><button class="p" onclick="start('ae')">عربي لإنجليزي</button><button class="p" onclick="start('mix')">مختلط</button></div>
+<div class="card">${w.map(x=>`<div class="w"><bdi>${esc(x[0])}</bdi><bdi>${esc(x[1])}</bdi>${extra(x)}</div>`).join('')}</div><button class="ed" onclick="sure(this,delUnit)">مسح الوحدة</button>`}
+if(p=='pick')h=head('Unit '+esc(a),"'en'")+`<label class="card ck"><input type="checkbox" ${SY?'checked':''} onchange="SY=this.checked">مع المرادفات والمتضادات</label><h2>اختار نوع الامتحان</h2>`+[['mix','مختلط'],['ea','إنجليزي لعربي'],['ae','عربي لإنجليزي']].map(([m,t])=>`<button class="item" onclick="begin('${m}')">${t}</button>`).join('');
+if(p=='test'){const q=T.list[T.i];
+if(q){const ans=q.ae?q.w[0]:q.w[1];h=head(`باقي ${T.total-T.done} كلمة`,"'quit'")+`<div class="bar"><i style="width:${T.done/T.total*100}%"></i></div><div class="card q" dir="auto">${esc(q.ae?q.w[1]:q.w[0])}</div>`+(T.res==null?groups(q).map(([n,l],g)=>l.map((_,i)=>`<input class="an" data-g="${g}" ${g+i?'':'id="an"'} dir="auto" autocomplete="off" autocapitalize="off" aria-label="${n} ${i+1}" placeholder="${n}${l.length>1?' '+(i+1):''}" onkeydown="if(event.key=='Enter')enter(this)">`).join('')).join('')+`<div class="row"><button class="p" onclick="check()">تأكيد</button></div>`
+:`<div class="card res" style="color:var(--${T.res?'good':'bad'})">${T.res?'صح':'فيه غلط'}</div>`+T.marks.map(m=>`<div class="card"><b>${m.n}</b>${m.vals.map(x=>`<div style="color:var(--${x.ok?'good':'bad'})">${x.ok?'✓':'✗'} <bdi>${esc(x.v||'فاضي')}</bdi></div>`).join('')}${m.left.length?`<div>الصح: <bdi>${esc(m.left.join('، '))}</bdi></div>`:''}</div>`).join('')+`<div class="row"><button class="p" id="nx" onclick="next()">التالي</button>${T.res?'':'<button onclick="T.res=true;next()">إجابتي صح</button>'}</div>`)}
+else h=head('النتيجة',"'quit'")+`<div class="card q">${T.total-T.wrong.length} من ${T.total}</div><p>صح من أول مرة. عدد الغلطات كلها: ${T.wrong.reduce((s,q)=>s+q.n,0)}</p>`+(T.wrong.length?`<h2>راجع دول</h2><div class="card">${[...T.wrong].sort((x,y)=>y.n-x.n).map(q=>`<div class="w"><bdi>${esc(q.w[0])}</bdi><bdi>${esc(q.w[1])}</bdi>${extra(q.w)}<small>غلطت ${q.n}×</small></div>`).join('')}</div><button class="p" onclick="run(T.wrong)">أعيد اللي غلطت فيهم</button>`:'<p>ولا غلطة.</p>')}
+if(p=='ph')h=head('فيزياء',"'home'")+adder('اسم الفصل الجديد','addCh()','ضيف فصل')+(D.chapters.map(c=>row(`go('ch',${c.id})`,c.name,c.lessons.length+' درس')).join('')||'<p>ابدأ بإضافة أول فصل.</p>')+`<input id="se" placeholder="دوّر على قانون" oninput="search()"><div id="found"></div>`;
+if(p=='ch'){const c=D.chapters.find(x=>x.id==a);h=head(esc(c.name),"'ph'")+adder('اسم الدرس الجديد',`addLs(${a})`,'ضيف درس')+(c.lessons.map(l=>row(`go('ls',${l.id})`,l.name,D.laws.filter(x=>x.lid==l.id).length+' قانون')).join('')||'<p>ضيف أول درس في الفصل.</p>')+manage(c.name,`ren(${a})`,`delCh(${a})`,'مسح الفصل')}
+if(p=='ls'){const [c,l]=findLs(a);h=head(esc(l.name),`'ch',${c.id}`)+`<div class="row ed"><button class="p" onclick="go('law',0,${a})">ضيف قانون</button></div>`+(D.laws.filter(x=>x.lid==a).map(x=>note(x,'law')).join('')||'<p>لسه مفيش قوانين في الدرس ده.</p>')+manage(l.name,`ren(${c.id},${a})`,`delLs(${a})`,'مسح الدرس')}
+if(p=='gram')h=head('الجرامر',"'home'")+`<div class="row ed"><button class="p" onclick="go('rule',0)">ضيف قاعدة</button></div>`+(D.gram.map(x=>note(x,'rule')).join('')||'<p>لسه مفيش قواعد. ضيف أول قاعدة.</p>');
+if(p=='law'||p=='rule'){const law=p=='law',x=(law?D.laws:D.gram).find(y=>y.id==a)||{},lid=x.lid||view[2];img=x.img||'';
+h=head((a?'تعديل ':'إضافة ')+(law?'القانون':'القاعدة'),law?`'ls',${lid}`:"'gram'")+`<input id="ti" placeholder="${law?'اسم القانون':'اسم القاعدة، مثلاً Present Simple'}" value="${esc(x.t||'')}"><textarea id="no" dir="auto" placeholder="${law?'القانون، الرموز، الوحدات':'الشرح والأمثلة'}">${esc(x.n||'')}</textarea><label class="file">اختار صورة<input type="file" accept="image/*" hidden onchange="pick(this.files[0])"></label><div class="row"><img id="pv" src="${img}" ${img?'':'hidden'} alt="معاينة"></div><button class="p" onclick="saveNote(${a||0},${lid||0})">حفظ</button>`}
+$('#app').innerHTML=h;
+document.body.classList.toggle('edit',E);
+if(p=='home')$('#app .hero').insertAdjacentHTML('afterend',`<div class="modes">${[[false,'عرض'],[true,'إضافة وتعديل']].map(([v,t])=>`<button class="${E==v?'p':''}" aria-pressed="${E==v}" onclick="E=${v};render()">${t}</button>`).join('')}</div>`);
+($('#an')||$('#nx'))?.focus();
+}
+const row=(on,n,sm)=>`<button class="item" onclick="${on}">${esc(n)}<small>${sm}</small></button>`;
+const adder=(ph,on,t)=>`<div class="card ed"><input id="nn" placeholder="${ph}"><button class="p" onclick="${on}">${t}</button></div>`;
+const manage=(n,r,d,t)=>`<div class="ed"><h2>تعديل</h2><input id="rn" value="${esc(n)}"><div class="row"><button onclick="${r}">تغيير الاسم</button><button onclick="sure(this,()=>${d})">${t}</button></div></div>`;
+const note=(x,k)=>`<div class="card"><b>${esc(x.t)}</b>${x.img?`<div><img src="${x.img}" alt="${esc(x.t)}" onclick="$('#zoom img').src=this.src;$('#zoom').style.display='flex'"></div>`:''}<pre dir="auto">${esc(x.n)}</pre><div class="row ed"><button onclick="go('${k}',${x.id})">تعديل</button><button onclick="sure(this,()=>delNote('${k}',${x.id}))">مسح</button></div></div>`;
+const findLs=id=>{for(const c of D.chapters){const l=c.lessons.find(y=>y.id==id);if(l)return[c,l]}};
+function search(){const q=$('#se').value.trim();$('#found').innerHTML=q?D.laws.filter(l=>(l.t+l.n).includes(q)).map(x=>note(x,'law')).join('')||'<p>مفيش نتيجة.</p>':''}
+function addCh(){const n=$('#nn').value.trim();if(!n)return;D.chapters.push({id:Date.now(),name:n,lessons:[]});save();render()}
+function addLs(c){const n=$('#nn').value.trim();if(!n)return;D.chapters.find(x=>x.id==c).lessons.push({id:Date.now(),name:n});save();render()}
+function ren(c,l){const n=$('#rn').value.trim();if(!n)return;(l?findLs(l)[1]:D.chapters.find(x=>x.id==c)).name=n;save();render()}
+function delCh(id){const ids=D.chapters.find(x=>x.id==id).lessons.map(l=>l.id);D.laws=D.laws.filter(x=>!ids.includes(x.lid));D.chapters=D.chapters.filter(x=>x.id!=id);save();go('ph')}
+function delLs(id){const [c]=findLs(id);c.lessons=c.lessons.filter(l=>l.id!=id);D.laws=D.laws.filter(x=>x.lid!=id);save();go('ch',c.id)}
+function delNote(k,id){const key=k=='law'?'laws':'gram';D[key]=D[key].filter(x=>x.id!=id);save();render()}
+function migrate(){let n=Date.now();for(const x of D.laws){if(x.lid)continue;const cn=x.ch||'عام';let c=D.chapters.find(y=>y.name==cn);if(!c)D.chapters.push(c={id:++n,name:cn,lessons:[]});let l=c.lessons.find(y=>y.name=='عام');if(!l)c.lessons.push(l={id:++n,name:'عام'});x.lid=l.id}}
+function add(text){let u=$('#un').value.trim(),n=0,skip=0;for(let line of text.split(/\r?\n/)){line=line.trim();if(!line||line.startsWith('```'))continue;const m=line.match(/^unit\s*[:：]?\s*([^=]+)$/i);if(m){u=m[1].trim();continue}const i=line.indexOf('=');const e=line.slice(0,i).trim(),r=line.slice(i+1).trim();const [ar,...ex]=r.split('|').map(x=>x.trim());let sy='',an='';ex.forEach((x,j)=>{const t=x.match(/^(syn|ant)[a-z]*\s*[:：]\s*/i),val=t?x.slice(t[0].length):x;(t?t[1].toLowerCase()=='ant':j==1)?an=val:sy=val});if(i<1||!e||!ar){skip++;continue}const k=u||'1',l=D.units[k]??=[],old=l.find(x=>x[0].toLowerCase()==e.toLowerCase());old?(old[1]=ar,sy&&(old[2]=sy),an&&(old[3]=an)):l.push([e,ar,sy,an]);n++}
+if(!n)return alertMsg('مالقيتش كلمات. كل سطر لازم يبقى: word = معنى');save();render();alertMsg(`اتحفظ ${n} كلمة`+(skip?`، و${skip} سطر ما اتقراش`:''))}
+function copy(b){const no=()=>{$('#tx').value=TEMPLATE;$('#tx').select();alertMsg('النسخ ما اشتغلش، الرسالة في المربع تحت انسخها بإيدك')};navigator.clipboard?navigator.clipboard.writeText(TEMPLATE).then(()=>b.textContent='اتنسخت',no):no()}
+function sure(b,f){if(b.dataset.ok)return f();b.dataset.ok=1;b.textContent='دوس تاني للمسح'}
+function delUnit(){delete D.units[view[1]];save();go('en')}
+function start(mode){const u=view[1];T={u,mode};run(D.units[u].map(w=>({w,ae:mode=='mix'?Math.random()<.5:mode=='ae'})))}
+function run(l){T.list=l.map(q=>({w:q.w,ae:q.ae,n:0}));T.total=l.length;T.done=0;for(let i=T.list.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[T.list[i],T.list[j]]=[T.list[j],T.list[i]]}T.i=0;T.wrong=[];T.res=null;go('test')}
+const norm=s=>s.toLowerCase().replace(/[\u064B-\u065F\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+let SY=true;
+const split=v=>(v||'').split(/[\/،,;]/).map(x=>x.trim()).filter(Boolean);
+const extra=w=>(w[2]?`<div class="x">مرادف: <bdi>${esc(w[2])}</bdi></div>`:'')+(w[3]?`<div class="x">مضاد: <bdi>${esc(w[3])}</bdi></div>`:'');
+function groups(q){const g=[[q.ae?'الكلمة بالإنجليزي':'المعنى',split(q.w[q.ae?0:1])]];if(SY){if(q.w[2])g.push(['المرادف',split(q.w[2])]);if(q.w[3])g.push(['المضاد',split(q.w[3])])}return g}
+function enter(el){const all=[...document.querySelectorAll('.an')],n=all[all.indexOf(el)+1];n?n.focus():check()}
+function check(){const q=T.list[T.i],all=[...document.querySelectorAll('.an')];if(!all.some(x=>norm(x.value)))return;
+T.marks=groups(q).map(([n,l],g)=>{const left=[...l],vals=all.filter(x=>x.dataset.g==g).map(x=>{const i=left.findIndex(y=>norm(y)==norm(x.value)),ok=i>=0;if(ok)left.splice(i,1);return{v:x.value.trim(),ok}});return{n,vals,left}});
+T.res=T.marks.every(m=>!m.left.length);render()}
+function next(){const q=T.list[T.i];if(T.res)T.done++;else{if(!q.n++)T.wrong.push(q);T.list.push(q)}T.i++;T.res=null;render()}
+function pick(f){if(!f)return;const i=new Image,url=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.8);$('#pv').src=img;$('#pv').hidden=false;URL.revokeObjectURL(url)};i.onerror=()=>alertMsg('الصورة دي ما فتحتش، جرب JPG أو PNG');i.src=url}
+function saveNote(id,lid){const law=view[0]=='law',t=$('#ti').value.trim();if(!t)return alertMsg('اكتب الاسم الأول');const arr=law?D.laws:D.gram,x={id:id||Date.now(),t,n:$('#no').value,img};if(law)x.lid=lid;const i=arr.findIndex(y=>y.id==id);i<0?arr.push(x):arr[i]=x;save();law?go('ls',lid):go('gram')}
+function noDb(){canSave=false;render();fail()}
+try{const r=indexedDB.open('mozakra',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onerror=noDb;r.onsuccess=()=>{db=r.result;const g=db.transaction('s').objectStore('s').get('d');g.onsuccess=()=>{D={...D,...g.result};migrate();render()};g.onerror=noDb}}catch(e){noDb()}
+window.Capacitor?.Plugins?.App?.addListener('backButton',()=>{const z=$('#zoom');if(z.style.display=='flex')return z.style.display='none';if(view[0]=='test')return quit();const b=$('.back');b?b.click():window.Capacitor.Plugins.App.exitApp()});
+</script>
+</body>
+</html>
